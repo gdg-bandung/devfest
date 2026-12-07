@@ -4,7 +4,8 @@ import Eyebrow from "../components/ui/Eyebrow.astro";
 import FaqItem from "../components/ui/FaqItem.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import Countdown from "../components/ui/Countdown.astro";
-import { HOME_FAQS, LINKS, PHOTOS, ROOMS, SITE, SPONSOR_LOGOS, srcset } from "../data/site.data";
+import SpeakerCard from "../components/ui/SpeakerCard.astro";
+import { HOME_FAQS, LINKS, PHOTOS, ROOMS, SITE, SPEAKERS, SPONSOR_LOGOS, srcset } from "../data/site.data";
 import type { Photo } from "../data/site.data";
 
 const reasons = [
@@ -207,6 +208,23 @@ const visibleTiers = sponsorTiers
         <p class="copy playground-copy">In Developer Playground, participants will put their workshop knowledge into practice by working on a small, simple project. It’s an opportunity to experiment with new tools, explore ideas, and bring concepts to life through hands-on activities. The goal isn’t to build something perfect, but to learn by creating and gain confidence through the experience.</p>
       </div>
       <img class="photo playground-photo" src={PHOTOS.hackathonTables.src} srcset={srcset(PHOTOS.hackathonTables)} sizes="(max-width: 1100px) calc(100vw - 48px), 600px" width={PHOTOS.hackathonTables.width} height={PHOTOS.hackathonTables.height} alt="Attendees building together at shared tables with laptops" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section id="speakers" class="section section--white">
+    <div class="container stack speakers" style="--gap: 48px">
+      <div class="split" style="justify-content: space-between; --gap: 24px 96px">
+        <div class="head" style="flex: 0 1 680px">
+          <Eyebrow>Speakers</Eyebrow>
+          <h2 class="title">Meet the speakers.</h2>
+          <p class="copy">{SPEAKERS.length} people sharing what they’ve built and learned, across workshops, tech talks, lightning talks, and a panel discussion.</p>
+        </div>
+        <a class="btn btn--dark speakers-btn" href="/speakers">See all {SPEAKERS.length} speakers →</a>
+      </div>
+      <div class="speaker-grid">
+        {SPEAKERS.slice(0, 8).map((speaker) => <SpeakerCard speaker={speaker} href={`/speakers#${speaker.id}`} />)}
+      </div>
     </div>
   </section>
 
@@ -421,6 +439,14 @@ const visibleTiers = sponsorTiers
   .playground-title { line-height: 1.06; }
   .playground-copy { color: var(--line); line-height: 1.65; }
   .playground-photo { flex: 1 1 380px; min-width: 0; width: 100%; height: 380px; }
+
+  /* Speakers */
+  .speakers { container-type: inline-size; }
+  .speakers-btn { font-size: 17px; }
+  .speaker-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @container (max-width: 860px) {
+    .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   /* Recap */
   .recap-title { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }

@@ -24,6 +24,7 @@ export const LINKS = {
 
 export const NAV_LINKS = [
   { name: "Home", href: "/" },
+  { name: "Speakers", href: "/speakers" },
   { name: "Sponsor", href: "/sponsor" },
   { name: "Venue", href: "/venue" },
   { name: "FAQ", href: "/faq" },
@@ -211,3 +212,134 @@ export const FAQ_GROUPS: { title: string; faqs: Faq[] }[] = [
 ];
 
 export const HOME_FAQS: Faq[] = [FAQS.when, FAQS.register, FAQS.laptop, FAQS.tracks, FAQS.facilities];
+
+/** Session formats, in the order the Speakers page filters list them. `pill` styles the format chip. */
+export const SPEAKER_FORMATS = [
+  { name: "Workshop", pill: "--pill-bg: var(--amber-soft); --pill-ink: var(--amber-ink)" },
+  { name: "Tech Talk", pill: "--pill-bg: var(--blue-soft); --pill-ink: var(--blue-ink)" },
+  { name: "Panel Discussion", pill: "--pill-bg: var(--ink); --pill-ink: var(--white)" },
+  { name: "Lightning Talk", pill: "--pill-bg: var(--red-soft); --pill-ink: var(--red-ink)" },
+  { name: "Welcome Speech", pill: "--pill-bg: var(--green-soft); --pill-ink: var(--green-ink)" },
+] as const;
+
+export type SpeakerFormat = (typeof SPEAKER_FORMATS)[number]["name"];
+
+/** Panels and the welcome speech have no session title of their own, so they never show "TBC". */
+export const UNTITLED_FORMATS: readonly SpeakerFormat[] = ["Panel Discussion", "Welcome Speech"];
+
+export type Speaker = {
+  id: string;
+  name: string;
+  title: string;
+  format: SpeakerFormat;
+  session?: string;
+  description?: string;
+  about?: string;
+};
+
+export const speakerPhoto = (speaker: Speaker): Photo => ({ src: `/images/2026/speakers/${speaker.id}.webp`, width: 600, height: 600 });
+
+/** Accepted speakers. The home page shows the first eight. */
+export const SPEAKERS: Speaker[] = [
+  {
+    id: "esther",
+    name: "Esther Irawati",
+    title: "GDE AI & Cloud, Professor @Institut STTS",
+    format: "Workshop",
+    session: "From TPU to the Edge: Fine-Tuning Custom Open Models with LoRA and Tunix",
+  },
+  { id: "sandhika", name: "Sandhika Galih", title: "GDE Web & Co-Founder WPU.id", format: "Panel Discussion" },
+  { id: "fini", name: "Fini Charisa", title: "Produk Marketing Supervisor @Bittime", format: "Tech Talk" },
+  { id: "eko", name: "Eko Kurniawan Khannedy", title: "Technical Architect @Blibli.com", format: "Panel Discussion" },
+  {
+    id: "avip",
+    name: "Avip Syaifulloh",
+    title: "Chief Executive Officer @WPU Course",
+    format: "Tech Talk",
+    session: "Winning Enterprise Trust With Local AI For Fraud-Risk Detection",
+    description:
+      "Uploading confidential legal agreements and partnership contracts to cloud-based LLM APIs introduces severe privacy risks, regulatory compliance hurdles, and potential data leaks. This talk demonstrates building a Zero-Trust Legal Analysis Agent that runs entirely in the browser using local model.",
+    about:
+      "A highly motivated and passionate leader, bring a unique blend of technical expertise and business acumen to the table as CEO of WPU Course. With over 5 years of experience as a Software Engineer, developed various products in the tech industry with popular technology stacks and emerging technology.",
+  },
+  {
+    id: "budi",
+    name: "Budi Oktaviyan",
+    title: "GDE Android",
+    format: "Tech Talk",
+    session: "Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App",
+    description:
+      "Migrating a banking app from XML views to Jetpack Compose means every screen must match the original. This talk shows how Artemis, Google's open-source AI agent, verifies UI parity on real devices, runs the full money transfer flow, and generates PR reports, plus where it still needs help.",
+    about: "An engineer who evolved from hands-on software development into technology leadership while staying connected to the engineering community.",
+  },
+  {
+    id: "rizky",
+    name: "Rizky Ramadhan",
+    title: "Master of Tech Roast",
+    format: "Workshop",
+    session: "Tech Roast Session: 7 Deadly Sin Vibe Coder",
+    description:
+      "Vibe coding makes building a website as easy as typing a prompt, but AI-built sites hide serious sins. We will roast websites live, including a volunteer's, and expose the 7 Deadly Sins of Vibe Coders. Not anti-AI, but speed must not cost users' data. Leave with a pre-deploy checklist.",
+    about: "CEO Samudra Interactive & Kapanaja.id, tech content creator and master of tech roast.",
+  },
+  { id: "faiz", name: "Faiz Intifada", title: "Design Engineer @Mayar.id", format: "Tech Talk" },
+  { id: "dendi", name: "Muhammad Dendi P.", title: "Software Engineer @Mayar.id", format: "Tech Talk" },
+  {
+    id: "esa",
+    name: "Esa Firman",
+    title: "Founder @Menolak Ngantor",
+    format: "Tech Talk",
+    session: "Engineers Design Now, Designers Code Now. Good Luck",
+    description:
+      "AI is changing what designers and engineers can do on their own. A designer and an engineer explore Vibe Product Engineering: what each role does best, where AI helps, and how Design × Engineering collaboration changes. Expect friendly debate and a prediction on the future of product building.",
+    about:
+      "Founder of Menolak Ngantor, a platform about remote work, personal finance, and early retirement. Working since 2011 and remote since 2019, yet busier than ever finding ways to stop working. Meanwhile, still a Staff Engineer at BandLab to fund the dream.",
+  },
+  {
+    id: "antonius",
+    name: "Antonius Ryonathan P",
+    title: "Creative Lead @Riung Connect & UI/UX Designer @ND Studio Asia",
+    format: "Tech Talk",
+    session: "Engineers Design Now, Designers Code Now. Good Luck",
+    description:
+      "AI is changing what designers and engineers can do on their own. A designer and an engineer explore Vibe Product Engineering: what each role does best, where AI helps, and how Design × Engineering collaboration changes. Expect friendly debate and a prediction on the future of product building.",
+    about:
+      "UI/UX Designer at ND Studio Asia and Co-founder & Creative Lead of Riung Connect. He loves turning ideas into interfaces, and occasionally interfaces into code. Lately he explores AI, vibe coding, and the blurring line between designers and engineers.",
+  },
+  { id: "theresa", name: "Theresa Tjandrawinata", title: "Founder, Yapp Creators", format: "Tech Talk" },
+  { id: "ghifary", name: "Muhammad Ghifary", title: "GDE AI, Technology Strategy and Transformation Consultant at BitHealth", format: "Workshop" },
+  {
+    id: "samuel",
+    name: "Samuel Ishak",
+    title: "Marcom Manager · Logitech Indonesia",
+    format: "Lightning Talk",
+    session: "Ctrl+Shift+AI: Working Beyond Mastery",
+    description:
+      "In the AI era, writing code is no longer the slowest part of your day. Switching windows, repeating tasks, and losing focus are. This talk explores how developers can design personal shortcuts with and workflows to stay in flow, and work smarter, not just faster.",
+    about:
+      "Samuel Ishak Putra, A passionate marketer who brings a unique blend of consumer insight and community-building to the table as Marketing Manager at Logitech Indonesia. With 11+ years of experience in marketing, he leads MXperience Club, a community of developers, creators, and designers, and shares what he has learned from watching them work in the AI era.",
+  },
+  {
+    id: "novani",
+    name: "Novani Sutikno",
+    title: "Founder Coffio.id",
+    format: "Lightning Talk",
+    session: "Tech Is the How, Humans Are the Why",
+    description:
+      "Drawing from my experience in IT Sales and as the founder of Coffio, this session explores how understanding people is the foundation of meaningful innovation, how technology can better serve human needs and strengthen connections.",
+    about:
+      "An IT Sales professional by career and a tech founder by passion. With years of experience helping businesses find the right technology solutions, she now brings a different perspective through Coffio, a platform that uses technology to turn digital discovery into real-world connections.",
+  },
+  { id: "dimas", name: "Dimas Satrio", title: "Business and Product Director @Ordent", format: "Panel Discussion" },
+  {
+    id: "made",
+    name: "I Made Dedy Santra",
+    title: "Vice President of IT Planning @PT KAI",
+    format: "Panel Discussion",
+    about:
+      "Made Dedy is the Vice President of IT Planning at PT Kereta Api Indonesia (Persero), bringing over 14 years of experience across rail operations, Enterprise Resource Planning (ERP), he specializes in aligning IT strategy with enterprise business goals.",
+  },
+  { id: "danang", name: "Danang Juffry", title: "Program Manager, Developer Relations Indonesia & Brunei", format: "Welcome Speech" },
+];
+
+export const speakerPill = (format: SpeakerFormat) => SPEAKER_FORMATS.find((f) => f.name === format)?.pill ?? "";

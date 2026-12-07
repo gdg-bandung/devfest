@@ -1,0 +1,55 @@
+---
+import { speakerPhoto, speakerPill } from "../../data/site.data";
+import type { Speaker } from "../../data/site.data";
+
+interface Props {
+  speaker: Speaker;
+  /** Link the card here; without it the card is a button that opens the speaker dialog. */
+  href?: string;
+  /** Heading level for the name, so it fits the page outline. */
+  heading?: "h2" | "h3";
+}
+
+const { speaker, href, heading: Heading = "h3" } = Astro.props;
+const photo = speakerPhoto(speaker);
+const Tag = href ? "a" : "button";
+const attrs = href
+  ? { href }
+  : { type: "button", "aria-label": `View ${speaker.name}`, "aria-haspopup": "dialog", "data-speaker-id": speaker.id };
+---
+
+<Tag class="spk-card" data-format={speaker.format} {...attrs}>
+  <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
+  <span class="spk-card-body">
+    <span class="pill" style={speakerPill(speaker.format)}>{speaker.format}</span>
+    <Heading class="spk-card-name">{speaker.name}</Heading>
+    <span class="spk-card-title">{speaker.title}</span>
+  </span>
+</Tag>
+
+<style>
+  .spk-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .spk-card:hover { color: var(--ink); border-color: var(--blue); box-shadow: 0 2px 10px rgba(26, 115, 232, 0.15); }
+  .spk-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .spk-card[hidden] { display: none; }
+  .spk-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+  .spk-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .spk-card-name { margin: 2px 0 0; font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .spk-card-title { font-size: 15px; line-height: 1.45; color: var(--text-2); }
+</style>
