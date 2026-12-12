@@ -35,6 +35,7 @@ const sponsors: Record<string, { name: string; logo: Photo; url?: string }[]> = 
   ],
   Platinum: [
     { name: "Logitech", logo: SPONSOR_LOGOS.logitech, url: "https://www.logitech.com/" },
+    { name: "SerpApi", logo: SPONSOR_LOGOS.serpapi, url: "https://serpapi.com/" },
   ],
   Silver: [
     { name: "Bhisa (Bhinneka Sangkuriang)", logo: SPONSOR_LOGOS.bhisa, url: "https://bhisa.id/" },
@@ -42,11 +43,17 @@ const sponsors: Record<string, { name: string; logo: Photo; url?: string }[]> = 
     { name: "WPU Course", logo: SPONSOR_LOGOS.wpuCourse, url: "https://wpucourse.id/" },
     { name: "Paragon Corp", logo: SPONSOR_LOGOS.paragon, url: "https://www.paragon-innovation.com/" },
     { name: "Sandisk", logo: SPONSOR_LOGOS.sandisk, url: "https://www.sandisk.com/" },
+    { name: "Bittime", logo: SPONSOR_LOGOS.bittime, url: "https://www.bittime.com/" },
+    { name: "IDCloudHost", logo: SPONSOR_LOGOS.idcloudhost, url: "https://idcloudhost.com/" },
+    { name: "Kahf", logo: SPONSOR_LOGOS.kahf, url: "https://www.kahfeveryday.com/" },
+    { name: "KAI", logo: SPONSOR_LOGOS.kai, url: "https://www.kai.id/" },
   ],
   Bronze: [
     { name: "Brodo", logo: SPONSOR_LOGOS.brodo, url: "https://bro.do" },
     { name: "JetBrains", logo: SPONSOR_LOGOS.jetbrains, url: "https://www.jetbrains.com/" },
     { name: "Sessionize", logo: SPONSOR_LOGOS.sessionize, url: "https://sessionize.com/" },
+    { name: "Bodypack", logo: SPONSOR_LOGOS.bodypack, url: "https://www.bodypack.com/" },
+    { name: "Selangkah Agency", logo: SPONSOR_LOGOS.selangkah, url: "https://selangkahagency.com/" },
   ],
 };
 
@@ -218,7 +225,7 @@ const visibleTiers = sponsorTiers
         <div class="head" style="flex: 0 1 680px">
           <Eyebrow>Speakers</Eyebrow>
           <h2 class="title">Meet the speakers.</h2>
-          <p class="copy">{SPEAKERS.length} people sharing what they’ve built and learned, across workshops, tech talks, lightning talks, and a panel discussion.</p>
+          <p class="copy">{SPEAKERS.length} people sharing what they’ve built and learned, across workshops, tech talks, a tech roast, and a panel discussion.</p>
         </div>
         <a class="btn btn--dark speakers-btn" href="/speakers">See all {SPEAKERS.length} speakers →</a>
       </div>

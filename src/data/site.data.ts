@@ -77,6 +77,13 @@ export const SPONSOR_LOGOS = {
   logitech: photo("sponsor-logitech", 1200, 365),
   paragon: photo("sponsor-paragon", 1123, 154),
   sandisk: photo("sponsor-sandisk", 1200, 121),
+  serpapi: photo("sponsor-serpapi", 1200, 299),
+  bittime: photo("sponsor-bittime", 806, 697),
+  idcloudhost: photo("sponsor-idcloudhost", 430, 76),
+  kahf: photo("sponsor-kahf", 993, 391),
+  kai: photo("sponsor-kai", 622, 264),
+  bodypack: photo("sponsor-bodypack", 643, 84),
+  selangkah: photo("sponsor-selangkah", 1200, 225),
 } as const;
 
 /** The three parallel Tech Dimensions rooms shown on the home page. */
@@ -217,8 +224,8 @@ export const HOME_FAQS: Faq[] = [FAQS.when, FAQS.register, FAQS.laptop, FAQS.tra
 export const SPEAKER_FORMATS = [
   { name: "Workshop", pill: "--pill-bg: var(--amber-soft); --pill-ink: var(--amber-ink)" },
   { name: "Tech Talk", pill: "--pill-bg: var(--blue-soft); --pill-ink: var(--blue-ink)" },
+  { name: "Tech Roast", pill: "--pill-bg: var(--red-soft); --pill-ink: var(--red-ink)" },
   { name: "Panel Discussion", pill: "--pill-bg: var(--ink); --pill-ink: var(--white)" },
-  { name: "Lightning Talk", pill: "--pill-bg: var(--red-soft); --pill-ink: var(--red-ink)" },
   { name: "Welcome Speech", pill: "--pill-bg: var(--green-soft); --pill-ink: var(--green-ink)" },
 ] as const;
 
@@ -276,7 +283,7 @@ export const SPEAKERS: Speaker[] = [
     id: "rizky",
     name: "Rizky Ramadhan",
     title: "Master of Tech Roast",
-    format: "Workshop",
+    format: "Tech Roast",
     session: "Tech Roast Session: 7 Deadly Sin Vibe Coder",
     description:
       "Vibe coding makes building a website as easy as typing a prompt, but AI-built sites hide serious sins. We will roast websites live, including a volunteer's, and expose the 7 Deadly Sins of Vibe Coders. Not anti-AI, but speed must not cost users' data. Leave with a pre-deploy checklist.",
@@ -312,7 +319,7 @@ export const SPEAKERS: Speaker[] = [
     id: "samuel",
     name: "Samuel Ishak",
     title: "Marcom Manager · Logitech Indonesia",
-    format: "Lightning Talk",
+    format: "Tech Talk",
     session: "Ctrl+Shift+AI: Working Beyond Mastery",
     description:
       "In the AI era, writing code is no longer the slowest part of your day. Switching windows, repeating tasks, and losing focus are. This talk explores how developers can design personal shortcuts with and workflows to stay in flow, and work smarter, not just faster.",
@@ -323,7 +330,7 @@ export const SPEAKERS: Speaker[] = [
     id: "novani",
     name: "Novani Sutikno",
     title: "Founder Coffio.id",
-    format: "Lightning Talk",
+    format: "Tech Talk",
     session: "Tech Is the How, Humans Are the Why",
     description:
       "Drawing from my experience in IT Sales and as the founder of Coffio, this session explores how understanding people is the foundation of meaningful innovation, how technology can better serve human needs and strengthen connections.",
