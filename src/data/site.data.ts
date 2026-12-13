@@ -86,6 +86,53 @@ export const SPONSOR_LOGOS = {
   selangkah: photo("sponsor-selangkah", 1200, 225),
 } as const;
 
+export type Sponsor = { name: string; logo: Photo; url?: string };
+
+/**
+ * Confirmed sponsors per tier, from Diamond (largest logo) down to Bronze. Logo size follows the sponsorship deck.
+ * `slots` is both the number of logos per row and the slots shown before the tier fills up.
+ */
+export const SPONSOR_TIERS: { name: string; height: number; min: number; slots: number; dot: string; sponsors: Sponsor[] }[] = [
+  {
+    name: "Diamond", height: 128, min: 220, slots: 1, dot: "var(--g-blue)",
+    sponsors: [{ name: "Google for Developers", logo: SPONSOR_LOGOS.googleForDevelopers, url: "https://developers.google.com/" }],
+  },
+  {
+    name: "Platinum", height: 108, min: 190, slots: 2, dot: "var(--ink)",
+    sponsors: [
+      { name: "Logitech", logo: SPONSOR_LOGOS.logitech, url: "https://www.logitech.com/" },
+      { name: "SerpApi", logo: SPONSOR_LOGOS.serpapi, url: "https://serpapi.com/gdgbandung-home" },
+    ],
+  },
+  { name: "Gold", height: 88, min: 150, slots: 4, dot: "var(--g-yellow)", sponsors: [] },
+  {
+    name: "Silver", height: 72, min: 170, slots: 6, dot: "var(--footer-muted)",
+    sponsors: [
+      { name: "Bhisa (Bhinneka Sangkuriang)", logo: SPONSOR_LOGOS.bhisa, url: "https://bhisa.id/" },
+      { name: "Mayar", logo: SPONSOR_LOGOS.mayar, url: "https://mayar.id" },
+      { name: "WPU Course", logo: SPONSOR_LOGOS.wpuCourse, url: "https://wpucourse.id/" },
+      { name: "Paragon Corp", logo: SPONSOR_LOGOS.paragon, url: "https://www.paragon-innovation.com/" },
+      { name: "Sandisk", logo: SPONSOR_LOGOS.sandisk, url: "https://www.sandisk.com/" },
+      { name: "Bittime", logo: SPONSOR_LOGOS.bittime, url: "https://www.bittime.com/" },
+      { name: "IDCloudHost", logo: SPONSOR_LOGOS.idcloudhost, url: "https://idcloudhost.com/" },
+      { name: "Kahf", logo: SPONSOR_LOGOS.kahf, url: "https://www.kahfeveryday.com/" },
+      { name: "KAI", logo: SPONSOR_LOGOS.kai, url: "https://www.kai.id/" },
+    ],
+  },
+  {
+    name: "Bronze", height: 60, min: 96, slots: 9, dot: "#c26401",
+    sponsors: [
+      { name: "Brodo", logo: SPONSOR_LOGOS.brodo, url: "https://bro.do" },
+      { name: "JetBrains", logo: SPONSOR_LOGOS.jetbrains, url: "https://www.jetbrains.com/" },
+      { name: "Sessionize", logo: SPONSOR_LOGOS.sessionize, url: "https://sessionize.com/" },
+      { name: "Bodypack", logo: SPONSOR_LOGOS.bodypack, url: "https://www.bodypack.com/" },
+      { name: "Selangkah Agency", logo: SPONSOR_LOGOS.selangkah, url: "https://selangkahagency.com/" },
+    ],
+  },
+];
+
+export const SPONSOR_COUNT = SPONSOR_TIERS.reduce((total, tier) => total + tier.sponsors.length, 0);
+
 /** The three parallel Tech Dimensions rooms shown on the home page. */
 export const ROOMS = [
   {
