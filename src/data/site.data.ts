@@ -115,7 +115,8 @@ export const SPONSOR_TIERS: { name: string; height: number; min: number; slots: 
       { name: "Sandisk", logo: SPONSOR_LOGOS.sandisk, url: "https://www.sandisk.com/" },
       { name: "Bittime", logo: SPONSOR_LOGOS.bittime, url: "https://www.bittime.com/" },
       { name: "IDCloudHost", logo: SPONSOR_LOGOS.idcloudhost, url: "https://idcloudhost.com/" },
-      { name: "Kahf", logo: SPONSOR_LOGOS.kahf, url: "https://www.kahfeveryday.com/" },
+      // Hidden until the sponsorship is confirmed.
+      // { name: "Kahf", logo: SPONSOR_LOGOS.kahf, url: "https://www.kahfeveryday.com/" },
       { name: "KAI", logo: SPONSOR_LOGOS.kai, url: "https://www.kai.id/" },
     ],
   },
